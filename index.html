@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mave's Amazon Finds</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #000;
+  color: #ff69b4;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+header {
+  background-color: #000;
+  color: #ff69b4;
+  padding: 20px;
+  font-size: 2.5em;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-bottom: 2px solid #ff69b4;
+}
+header img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #ff69b4;
+}
+h1 {
+  font-size: 2em;
+  margin-top: 30px;
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  margin: 0 auto;
+  max-width: 1000px;
+}
+.product {
+  background-color: #111;
+  border: 1px solid #ff69b4;
+  border-radius: 15px;
+  padding: 15px;
+  transition: 0.3s;
+}
+.product:hover {
+  background-color: #1a1a1a;
+  transform: scale(1.03);
+}
+.product img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.product h3 {
+  color: #ff69b4;
+  font-size: 1.1em;
+  margin: 10px 0 5px 0;
+}
+.product a {
+  text-decoration: none;
+  color: #fff;
+  background-color: #ff69b4;
+  padding: 8px 15px;
+  border-radius: 10px;
+  display: inline-block;
+  margin-top: 10px;
+}
+.product a:hover {
+  background-color: #ff85c1;
+}
+footer {
+  font-size: 0.9em;
+  margin: 20px;
+  color: #aaa;
+}
+</style>
+</head>
+<body>
+<header>
+  <img src="https://via.placeholder.com/60x60.png?text=Logo" alt="Logo">
+  <span>Mave's Room</span>
+</header>
+
+<h1>✨ Mave's Amazon Finds ✨</h1>
+<p>Shop my favorite picks! Your support helps me continue curating amazing finds 💕</p>
+
+<div class="products">
+  <div class="product">
+    <img src="https://m.media-amazon.com/images/I/61CGHv6kmWL._AC_SL1500_.jpg" alt="Wireless Headphones">
+    <h3>Wireless Headphones 🎧</h3>
+    <a href="https://www.amazon.com/dp/B08H93ZRK9?tag=mavesroom06-20" target="_blank">Shop Now</a>
+  </div>
+  <div class="product">
+    <img src="https://m.media-amazon.com/images/I/71OaY+6qtoL._AC_SL1500_.jpg" alt="Vanity Mirror">
+    <h3>Makeup Vanity Mirror 💄</h3>
+    <a href="https://www.amazon.com/dp/B07Y9QK6P5?tag=mavesroom06-20" target="_blank">Shop Now</a>
+  </div>
+  <div class="product">
+    <img src="https://m.media-amazon.com/images/I/71tUjQ9m4oL._AC_SL1500_.jpg" alt="Throw Blanket">
+    <h3>Cozy Throw Blanket 🧸</h3>
+    <a href="https://www.amazon.com/dp/B07ZQSCJ76?tag=mavesroom06-20" target="_blank">Shop Now</a>
+  </div>
+  <div class="product">
+    <img src="https://m.media-amazon.com/images/I/71Bqoz3QNkL._AC_SL1500_.jpg" alt="LED Lights">
+    <h3>Smart LED Lights 🌈</h3>
+    <a href="https://www.amazon.com/dp/B085R7FW1G?tag=mavesroom06-20" target="_blank">Shop Now</a>
+  </div>
+</div>
+
+<footer>
+  <p>As an Amazon Associate, I earn from qualifying purchases.</p>
+  <p>© 2025 Mave's Room. All rights reserved.</p>
+</footer>
+
+<script>
+// Simple location-based redirect (optional enhancement)
+(async () => {
+  try {
+    const res = await fetch('https://ipapi.co/json/');
+    const data = await res.json();
+    const country = data.country_code;
+    const affiliateTag = 'mavesroom06-20';
+    let amazonDomain = 'amazon.com';
+    if (country === 'GB') amazonDomain = 'amazon.co.uk';
+    else if (country === 'CA') amazonDomain = 'amazon.ca';
+    else if (country === 'DE') amazonDomain = 'amazon.de';
+    else if (country === 'FR') amazonDomain = 'amazon.fr';
+    else if (country === 'IN') amazonDomain = 'amazon.in';
+    document.querySelectorAll('.product a').forEach(link => {
+      const url = new URL(link.href);
+      link.href = `https://${amazonDomain}${url.pathname}?tag=${affiliateTag}`;
+    });
+  } catch (e) {
+    console.log('Geolocation failed');
+  }
+})();
+</script>
+
+</body>
+</html>
